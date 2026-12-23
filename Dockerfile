@@ -5,7 +5,7 @@ WORKDIR /app
 
 # Copy build scripts first to leverage Docker layer caching
 COPY build.gradle settings.gradle ./
-RUN gradle dependencies --no-daemon || true
+RUN gradle dependencies --no-daemon
 
 # Copy source and build an executable Spring Boot JAR
 COPY src ./src
